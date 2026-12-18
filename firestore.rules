@@ -1,0 +1,259 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net — deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Primitive Helpers
+    // =========================================================================
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'wardinuryanto73@admin.smk.belajar.id' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOptionalBoundedList(data, key, maxLen) {
+      return !(key in data) || (data[key] is list && data[key].size() <= maxLen);
+    }
+
+    // =========================================================================
+    // Entity Validation Blueprints
+    // =========================================================================
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll(['profile', 'site', 'updatedAt'])
+        && data.keys().hasOnly([
+          'profile', 'site', 'navLinks', 'heroStats', 'quickLinks',
+          'features', 'footerNavLinks', 'footerServiceLinks',
+          'profilPage', 'spmbPage', 'kontakPage', 'updatedAt'
+        ])
+        && data.profile is map
+        && data.site is map
+        && (!('profilPage' in data) || data.profilPage is map)
+        && (!('spmbPage' in data) || data.spmbPage is map)
+        && (!('kontakPage' in data) || data.kontakPage is map)
+        && isOptionalBoundedList(data, 'navLinks', 15)
+        && isOptionalBoundedList(data, 'heroStats', 10)
+        && isOptionalBoundedList(data, 'quickLinks', 15)
+        && isOptionalBoundedList(data, 'features', 12)
+        && isOptionalBoundedList(data, 'footerNavLinks', 12)
+        && isOptionalBoundedList(data, 'footerServiceLinks', 12)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidMajor(data) {
+      return data.keys().hasAll(['code', 'category', 'name', 'duration', 'desc', 'careers', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['code', 'category', 'name', 'duration', 'desc', 'careers', 'order', 'createdAt', 'updatedAt'])
+        && data.code is string && data.code.size() >= 1 && data.code.size() <= 40
+        && data.category is string && data.category in ['tik', 'teknologi', 'bisnis', 'pariwisata']
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 150
+        && data.duration is string && data.duration.size() >= 1 && data.duration.size() <= 40
+        && data.desc is string && data.desc.size() >= 1 && data.desc.size() <= 1000
+        && data.careers is list && data.careers.size() <= 12
+        && (data.careers.size() == 0 || (data.careers[0] is string && data.careers[0].size() <= 100))
+        && (!('order' in data) || data.order is number)
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidNewsItem(data) {
+      return data.keys().hasAll(['title', 'category', 'date', 'summary', 'content', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'category', 'date', 'summary', 'content', 'isNewUpload', 'uploadedAt', 'createdAt', 'updatedAt'])
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 240
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 80
+        && data.date is string && data.date.size() >= 2 && data.date.size() <= 80
+        && data.summary is string && data.summary.size() >= 3 && data.summary.size() <= 600
+        && data.content is string && data.content.size() >= 3 && data.content.size() <= 5000
+        && (!('isNewUpload' in data) || data.isNewUpload is bool)
+        && (!('uploadedAt' in data) || data.uploadedAt is number)
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidGalleryItem(data) {
+      return data.keys().hasAll(['title', 'category', 'date', 'image', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'category', 'date', 'caption', 'image', 'order', 'createdAt', 'updatedAt'])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 160
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 80
+        && data.date is string && data.date.size() >= 2 && data.date.size() <= 80
+        && (!('caption' in data) || (data.caption is string && data.caption.size() <= 600))
+        && data.image is string && data.image.size() >= 5 && data.image.size() <= 600000
+        && (!('order' in data) || data.order is number)
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidGuestbook(data) {
+      return data.keys().hasAll(['nama', 'kontak', 'keperluan', 'pesan', 'status', 'dateLabel', 'createdAt'])
+        && data.keys().hasOnly(['nama', 'kontak', 'keperluan', 'pesan', 'status', 'dateLabel', 'createdAt'])
+        && data.nama is string && data.nama.size() >= 2 && data.nama.size() <= 120
+        && data.kontak is string && data.kontak.size() >= 3 && data.kontak.size() <= 120
+        && data.keperluan is string && data.keperluan.size() >= 2 && data.keperluan.size() <= 120
+        && data.pesan is string && data.pesan.size() >= 3 && data.pesan.size() <= 2000
+        && data.status is string && data.status in ['Baru', 'Dibaca', 'Selesai']
+        && data.dateLabel is string && data.dateLabel.size() >= 3 && data.dateLabel.size() <= 80
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSpmbRegistration(data) {
+      return data.keys().hasAll(['namaLengkap', 'asalSekolah', 'kontak', 'jalur', 'jurusanPilihan', 'status', 'dateLabel', 'createdAt'])
+        && data.keys().hasOnly(['namaLengkap', 'asalSekolah', 'nisn', 'kontak', 'jalur', 'jurusanPilihan', 'catatan', 'status', 'dateLabel', 'createdAt'])
+        && data.namaLengkap is string && data.namaLengkap.size() >= 2 && data.namaLengkap.size() <= 120
+        && data.asalSekolah is string && data.asalSekolah.size() >= 2 && data.asalSekolah.size() <= 160
+        && (!('nisn' in data) || (data.nisn is string && data.nisn.size() <= 20 && data.nisn.matches('^[0-9]{0,20}$')))
+        && data.kontak is string && data.kontak.size() >= 6 && data.kontak.size() <= 80
+        && data.jalur is string && data.jalur.size() >= 2 && data.jalur.size() <= 80
+        && data.jurusanPilihan is string && data.jurusanPilihan.size() >= 2 && data.jurusanPilihan.size() <= 160
+        && (!('catatan' in data) || (data.catatan is string && data.catatan.size() <= 1000))
+        && data.status is string && data.status in ['Menunggu Verifikasi', 'Terverifikasi', 'Diterima', 'Perlu Perbaikan']
+        && data.dateLabel is string && data.dateLabel.size() >= 3 && data.dateLabel.size() <= 80
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'role', 'createdAt'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    // =========================================================================
+    // Collection Match Rules
+    // =========================================================================
+
+    // Startup connection check document
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Global Site Config (public read, admin write)
+    match /siteConfig/{configId} {
+      allow get: if isValidId(configId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(configId)
+        && isValidSiteConfig(incoming());
+      allow update: if isAdmin()
+        && isValidId(configId)
+        && isValidSiteConfig(incoming());
+      allow delete: if isAdmin() && isValidId(configId);
+    }
+
+    // Vocational Majors (public read, admin write)
+    match /majors/{majorId} {
+      allow get: if isValidId(majorId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(majorId)
+        && isValidMajor(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(majorId)
+        && isValidMajor(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(majorId);
+    }
+
+    // News & Announcements (public read, admin write)
+    match /news/{newsId} {
+      allow get: if isValidId(newsId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(newsId)
+        && isValidNewsItem(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(newsId)
+        && isValidNewsItem(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(newsId);
+    }
+
+    // Photo Gallery (public read, admin write)
+    match /gallery/{galleryId} {
+      allow get: if isValidId(galleryId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(galleryId)
+        && isValidGalleryItem(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(galleryId)
+        && isValidGalleryItem(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(galleryId);
+    }
+
+    // Guestbook (PII isolated: public create only, admin-only read/update/delete)
+    match /guestbook/{entryId} {
+      allow get: if isAdmin() && isValidId(entryId);
+      allow list: if isAdmin();
+      allow create: if isValidId(entryId)
+        && isValidGuestbook(incoming())
+        && incoming().createdAt == request.time
+        && (incoming().status == 'Baru' || isAdmin());
+      allow update: if isAdmin()
+        && isValidId(entryId)
+        && isValidGuestbook(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin() && isValidId(entryId);
+    }
+
+    // SPMB Pre-Registrations (PII isolated: public create only, admin-only read/update/delete)
+    match /spmbRegistrations/{regId} {
+      allow get: if isAdmin() && isValidId(regId);
+      allow list: if isAdmin();
+      allow create: if isValidId(regId)
+        && isValidSpmbRegistration(incoming())
+        && incoming().status == 'Menunggu Verifikasi'
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(regId)
+        && isValidSpmbRegistration(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin() && isValidId(regId);
+    }
+
+    // Admin Users (RBAC)
+    match /admins/{adminId} {
+      allow get: if isAdmin() && isValidId(adminId);
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(adminId)
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(adminId)
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(adminId);
+    }
+  }
+}

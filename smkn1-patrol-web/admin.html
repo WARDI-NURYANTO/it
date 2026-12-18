@@ -21,17 +21,18 @@
           </div>
           <div class="brand-text">
             <span class="brand-title">Dashboard Admin</span>
-            <span>Kelola semua menu &amp; konten website</span>
+            <span>Kelola konten dinamis &amp; database sekolah</span>
           </div>
         </a>
         <nav class="admin-top-nav" aria-label="Navigasi dashboard">
           <ul class="nav-menu admin-nav-menu">
             <li><button class="nav-link admin-nav-button active" data-view="dashboard" type="button">Dashboard</button></li>
-            <li><button class="nav-link admin-nav-button" data-view="site" type="button">Menu &amp; Konten</button></li>
+            <li><button class="nav-link admin-nav-button" data-view="site" type="button">Menu &amp; Halaman</button></li>
             <li><button class="nav-link admin-nav-button" data-view="news" type="button">Pengumuman</button></li>
             <li><button class="nav-link admin-nav-button" data-view="majors" type="button">Jurusan</button></li>
             <li><button class="nav-link admin-nav-button" data-view="gallery" type="button">Galeri Foto</button></li>
             <li><button class="nav-link admin-nav-button" data-view="guestbook" type="button">Buku Tamu</button></li>
+            <li><button class="nav-link admin-nav-button" data-view="spmbReg" type="button">Pendaftar PCMB</button></li>
             <li><a href="index.html" class="nav-link admin-nav-button">Website</a></li>
           </ul>
         </nav>
@@ -45,9 +46,9 @@
       <section class="admin-view" id="dashboardView">
         <div class="admin-toolbar admin-dashboard-hero">
           <div>
-            <span class="admin-eyebrow">Dashboard</span>
+            <span class="admin-eyebrow">Dashboard Real-Time Firestore</span>
             <h1>Selamat Datang, Admin</h1>
-            <p>Kelola seluruh menu navigasi, konten halaman utama, berita, dan jurusan SMKN 1 Patrol.</p>
+            <p>Kelola seluruh konten dinamis untuk Beranda, Profil, PCMB, Kontak, Pengumuman, Jurusan, dan Database Pengunjung.</p>
           </div>
           <button class="btn admin-reset" id="resetBtn" type="button">↻ Kembalikan Data Awal</button>
         </div>
@@ -58,7 +59,7 @@
             <div>
               <span>Total Berita &amp; Pengumuman</span>
               <strong id="newsCount">0</strong>
-              <small>Ditampilkan di beranda website</small>
+              <small>Sinkron real-time di Firestore</small>
             </div>
           </article>
           <article class="admin-stat-card admin-stat-major">
@@ -82,15 +83,15 @@
             <div>
               <span>Total Menu Navigasi &amp; Footer</span>
               <strong id="menusCount">0</strong>
-              <small>Tautan navigasi header &amp; footer</small>
+              <small>Tautan aktif di seluruh halaman</small>
             </div>
           </article>
           <article class="admin-stat-card admin-stat-major">
-            <div class="admin-stat-icon" aria-hidden="true">⚡</div>
+            <div class="admin-stat-icon" aria-hidden="true">📝</div>
             <div>
-              <span>Akses Cepat &amp; Keunggulan</span>
-              <strong id="blocksCount">0</strong>
-              <small>Kartu portal, keunggulan &amp; statistik</small>
+              <span>Pendaftar Minat PCMB</span>
+              <strong id="spmbCount">0</strong>
+              <small>Data calon murid baru online</small>
             </div>
           </article>
           <article class="admin-stat-card">
@@ -98,7 +99,7 @@
             <div>
               <span>Pesan Buku Tamu</span>
               <strong id="guestbookCount">0</strong>
-              <small>Tersimpan di database browser</small>
+              <small>Tersimpan di database Firestore</small>
             </div>
           </article>
         </div>
@@ -116,10 +117,10 @@
           <article class="admin-profile-card admin-operator-card">
             <div class="admin-profile-icon" aria-hidden="true">👤</div>
             <div class="admin-profile-content">
-              <span class="admin-profile-label">Operator Website</span>
-              <h2>Wardi Nuryanto, S.Pd.</h2>
-              <p>Pengelola Konten &amp; Website Sekolah</p>
-              <small>SMKN 1 PATROL • Kabupaten Indramayu</small>
+              <span class="admin-profile-label">Operator Login</span>
+              <h2 id="operatorName">Admin SMKN 1 Patrol</h2>
+              <p id="operatorEmail">Terhubung melalui Google Auth</p>
+              <small>Akses database real-time terverifikasi</small>
             </div>
           </article>
         </div>
@@ -127,7 +128,7 @@
         <div class="admin-section-heading">
           <div>
             <h2>Aksi Cepat</h2>
-            <p>Tambahkan atau perbarui menu dan konten beranda langsung dari dashboard.</p>
+            <p>Perbarui konten seluruh halaman website secara langsung.</p>
           </div>
         </div>
         <div class="admin-quick-actions">
@@ -146,39 +147,42 @@
             <strong>Tambah Dokumentasi Foto</strong>
             <small>Unggah foto kegiatan atau gunakan URL gambar</small>
           </button>
-          <button type="button" data-open-view="site" data-subtab-target="siteMenus">
-            <span aria-hidden="true">🧭</span>
-            <strong>Kelola Menu Navigasi &amp; Footer</strong>
-            <small>Tambah, ubah, urutkan, atau hapus menu halaman utama</small>
+          <button type="button" data-open-view="site" data-subtab-target="siteProfil">
+            <span aria-hidden="true">🏫</span>
+            <strong>Edit Halaman Profil Sekolah</strong>
+            <small>Ubah identitas, visi, misi, LSP-P1, dan BKK</small>
           </button>
-          <button type="button" data-open-view="site" data-subtab-target="siteTexts">
-            <span aria-hidden="true">✎</span>
-            <strong>Ubah Teks Hero, CTA &amp; Identitas</strong>
-            <small>Edit topbar, banner hero, judul section, dan footer</small>
+          <button type="button" data-open-view="site" data-subtab-target="siteSpmb">
+            <span aria-hidden="true">📋</span>
+            <strong>Edit Informasi PCMB / PPDB</strong>
+            <small>Atur status buka/tutup, jadwal, jalur, dan berkas</small>
           </button>
-          <button type="button" data-open-view="guestbook">
-            <span aria-hidden="true">📥</span>
-            <strong>Database Buku Tamu</strong>
-            <small>Lihat pesan masuk dan download laporan CSV/JSON</small>
+          <button type="button" data-open-view="spmbReg">
+            <span aria-hidden="true">🎓</span>
+            <strong>Lihat Pendaftar PCMB</strong>
+            <small>Verifikasi data calon peserta didik baru dan ekspor CSV</small>
           </button>
         </div>
       </section>
 
-      <!-- View: Menu & Konten Beranda -->
+      <!-- View: Menu & Konten Halaman -->
       <section class="admin-view" id="siteView" hidden>
         <div class="admin-toolbar">
           <div>
-            <span class="admin-eyebrow">Pengaturan Halaman Utama</span>
-            <h1>Kelola Menu &amp; Konten Beranda</h1>
-            <p>Semua menu dan blok konten di halaman <code>index.html</code> dapat ditambah, diubah, atau dihapus di sini.</p>
+            <span class="admin-eyebrow">Pengaturan Website Dinamis</span>
+            <h1>Kelola Menu &amp; Seluruh Halaman</h1>
+            <p>Perubahan di sini langsung memperbarui halaman Beranda, Profil, PCMB, dan Kontak secara real-time.</p>
           </div>
         </div>
 
-        <div class="admin-tabs" role="tablist" aria-label="Kategori konten beranda">
-          <button class="admin-tab active" data-subtab="siteTexts" type="button" role="tab" aria-selected="true">Teks &amp; Identitas</button>
+        <div class="admin-tabs" role="tablist" aria-label="Kategori konten halaman">
+          <button class="admin-tab active" data-subtab="siteTexts" type="button" role="tab" aria-selected="true">Teks Beranda</button>
           <button class="admin-tab" data-subtab="siteMenus" type="button" role="tab" aria-selected="false">Menu Navigasi &amp; Footer</button>
           <button class="admin-tab" data-subtab="siteQuickLinks" type="button" role="tab" aria-selected="false">Portal Akses Cepat</button>
           <button class="admin-tab" data-subtab="siteFeatures" type="button" role="tab" aria-selected="false">Keunggulan &amp; Statistik</button>
+          <button class="admin-tab" data-subtab="siteProfil" type="button" role="tab" aria-selected="false">Halaman Profil</button>
+          <button class="admin-tab" data-subtab="siteSpmb" type="button" role="tab" aria-selected="false">Halaman PCMB</button>
+          <button class="admin-tab" data-subtab="siteKontak" type="button" role="tab" aria-selected="false">Halaman Kontak</button>
         </div>
 
         <!-- Subtab 1: Teks & Identitas -->
@@ -277,6 +281,36 @@
             </div>
           </div>
         </div>
+
+        <!-- Subtab 5: Halaman Profil -->
+        <div class="admin-subview" id="siteProfil" hidden>
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <h2>Konten Dinamis Halaman Profil Sekolah (pages/profil.html)</h2>
+            </div>
+            <form id="profilPageForm" class="admin-form-grid"></form>
+          </div>
+        </div>
+
+        <!-- Subtab 6: Halaman PCMB / SPMB -->
+        <div class="admin-subview" id="siteSpmb" hidden>
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <h2>Konten Dinamis Halaman Info PCMB / PPDB (pages/spmb.html)</h2>
+            </div>
+            <form id="spmbPageForm" class="admin-form-grid"></form>
+          </div>
+        </div>
+
+        <!-- Subtab 7: Halaman Kontak -->
+        <div class="admin-subview" id="siteKontak" hidden>
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <h2>Konten Dinamis Halaman Kontak &amp; Lokasi (pages/kontak.html)</h2>
+            </div>
+            <form id="kontakPageForm" class="admin-form-grid"></form>
+          </div>
+        </div>
       </section>
 
       <!-- View: Berita -->
@@ -285,7 +319,7 @@
           <div>
             <span class="admin-eyebrow">Konten Website</span>
             <h1>Kelola Berita</h1>
-            <p>Tambah, ubah, atau hapus berita yang tampil di halaman utama.</p>
+            <p>Tambah, ubah, atau hapus berita yang tampil di halaman utama secara real-time.</p>
           </div>
           <button class="btn btn-primary" id="addNewsBtn" type="button">+ Tambah Berita</button>
         </div>
@@ -308,7 +342,7 @@
           <div>
             <span class="admin-eyebrow">Konten Website</span>
             <h1>Kelola Jurusan</h1>
-            <p>Tambah, ubah, atau hapus program keahlian yang tampil di website.</p>
+            <p>Tambah, ubah, atau hapus program keahlian yang tampil di website &amp; formulir PCMB.</p>
           </div>
           <button class="btn btn-primary" id="addMajorBtn" type="button">+ Tambah Jurusan</button>
         </div>
@@ -395,6 +429,51 @@
           </div>
         </div>
       </section>
+
+      <!-- View: Pendaftar Minat PCMB -->
+      <section class="admin-view" id="spmbRegView" hidden>
+        <div class="admin-toolbar">
+          <div>
+            <span class="admin-eyebrow">Penerimaan Murid Baru</span>
+            <h1>Data Pendaftar Pra-PCMB</h1>
+            <p>Kelola data calon siswa yang mengisi formulir minat online dari halaman Info PCMB.</p>
+          </div>
+          <div class="admin-guestbook-actions">
+            <button class="btn btn-primary" id="exportSpmbCsvBtn" type="button">⬇ Download Excel (CSV)</button>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-panel-header admin-guestbook-toolbar">
+            <h2>Daftar Calon Peserta Didik</h2>
+            <div class="admin-guestbook-filters">
+              <input type="search" id="spmbSearch" class="form-control" placeholder="Cari nama, asal sekolah, NISN..." aria-label="Cari pendaftar PCMB" />
+              <select id="spmbStatusFilter" class="form-control" aria-label="Filter status pendaftar PCMB">
+                <option value="all">Semua Status</option>
+                <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+                <option value="Terverifikasi">Terverifikasi</option>
+                <option value="Diterima">Diterima</option>
+                <option value="Perlu Perbaikan">Perlu Perbaikan</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Calon Siswa</th>
+                  <th>Asal Sekolah / NISN</th>
+                  <th>Jalur &amp; Jurusan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="spmbRegTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="footer admin-footer">
@@ -456,11 +535,11 @@
         <h2 id="resetConfirmTitle">Kembalikan Data Awal?</h2>
         <button class="icon-btn" id="closeResetConfirmBtn" type="button" aria-label="Tutup">✕</button>
       </div>
-      <p>Seluruh perubahan menu dan konten akan dikembalikan ke data awal. Masukkan password admin untuk melanjutkan.</p>
+      <p>Seluruh perubahan menu, halaman, berita, jurusan, dan galeri akan dikembalikan ke data awal. Ketik <strong>RESET</strong> untuk melanjutkan.</p>
       <form id="resetConfirmForm">
         <div class="form-group">
-          <label for="resetPassword">Password Admin</label>
-          <input class="form-control" id="resetPassword" type="password" autocomplete="current-password" required />
+          <label for="resetPassword">Konfirmasi (ketik RESET)</label>
+          <input class="form-control" id="resetPassword" type="text" autocomplete="off" placeholder="RESET" required />
         </div>
         <p class="admin-error" id="resetPasswordError" role="alert"></p>
         <div class="admin-reset-confirm-actions">
@@ -473,9 +552,7 @@
 
   <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
 
-  <script src="data/school-data.js"></script>
-  <script src="assets/js/guestbook-db.js"></script>
-  <script src="assets/js/static-auth.js"></script>
-  <script src="assets/js/admin.js"></script>
+  <script type="module" src="assets/js/guestbook-db.js"></script>
+  <script type="module" src="assets/js/admin.js"></script>
 </body>
 </html>

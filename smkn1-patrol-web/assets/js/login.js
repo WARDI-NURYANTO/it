@@ -1,41 +1,55 @@
-(async () => {
-  const loginForm = document.getElementById("loginForm");
-  const loginError = document.getElementById("loginError");
-  const themeButtons = document.querySelectorAll("[data-theme-toggle]");
+import {
+  signInAdminWithGoogle,
+  watchAdminAuthState
+} from "./firebase-client.js";
 
-  const applyTheme = (theme) => {
-    const isDark = theme === "dark";
-    if (isDark) document.documentElement.setAttribute("data-theme", "dark");
-    else document.documentElement.removeAttribute("data-theme");
-    themeButtons.forEach((button) => {
-      button.textContent = isDark ? "☀️" : "🌙";
-      button.setAttribute("aria-label", isDark ? "Gunakan tema terang" : "Gunakan tema gelap");
-    });
-  };
+const googleLoginBtn = document.getElementById("googleLoginBtn");
+const loginError = document.getElementById("loginError");
+const themeButtons = document.querySelectorAll("[data-theme-toggle]");
 
-  applyTheme(localStorage.getItem("smkn1patrol_theme") || "light");
+const applyTheme = (theme) => {
+  const isDark = theme === "dark";
+  if (isDark) document.documentElement.setAttribute("data-theme", "dark");
+  else document.documentElement.removeAttribute("data-theme");
   themeButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const nextTheme = document.documentElement.hasAttribute("data-theme") ? "light" : "dark";
-      localStorage.setItem("smkn1patrol_theme", nextTheme);
-      applyTheme(nextTheme);
-    });
+    button.textContent = isDark ? "☀️" : "🌙";
+    button.setAttribute("aria-label", isDark ? "Gunakan tema terang" : "Gunakan tema gelap");
   });
+};
 
-  if (await window.StaticAdminAuth?.isAuthenticated()) {
+applyTheme(localStorage.getItem("smkn1patrol_theme") || "light");
+themeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const nextTheme = document.documentElement.hasAttribute("data-theme") ? "light" : "dark";
+    localStorage.setItem("smkn1patrol_theme", nextTheme);
+    applyTheme(nextTheme);
+  });
+});
+
+watchAdminAuthState(({ ready, isAdmin }) => {
+  if (ready && isAdmin) {
     window.location.replace("admin.html");
   }
+});
 
-  loginForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const username = document.getElementById("username").value.trim();
-    const password = document.getElementById("password").value;
-
+if (googleLoginBtn) {
+  googleLoginBtn.addEventListener("click", async () => {
     loginError.textContent = "";
-    if (!(await window.StaticAdminAuth?.login(username, password))) {
-      loginError.textContent = "Username atau password salah.";
-      return;
+    googleLoginBtn.disabled = true;
+    const originalText = googleLoginBtn.textContent;
+    googleLoginBtn.textContent = "Memeriksa akun Google...";
+    try {
+      await signInAdminWithGoogle();
+      window.location.href = "admin.html";
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : "Login gagal.";
+      if (msg.includes("popup-closed-by-user")) {
+        loginError.textContent = "Login dibatalkan.";
+      } else {
+        loginError.textContent = msg;
+      }
+      googleLoginBtn.disabled = false;
+      googleLoginBtn.textContent = originalText;
     }
-    window.location.href = "admin.html";
   });
-})();
+}

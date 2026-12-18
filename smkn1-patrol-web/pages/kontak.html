@@ -10,27 +10,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
-<body>
+<body data-page="kontak">
   <!-- Topbar -->
   <div class="topbar">
     <div class="container">
       <div class="topbar-info">
-        <span class="topbar-badge">NPSN: 20271077</span>
+        <span class="topbar-badge" id="topbarNpsn">NPSN: 20271077</span>
         <span class="topbar-item">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
             <circle cx="12" cy="10" r="2.5" />
           </svg>
-          <span>Jl. Raya Bugel Blok Badak, Kec. Patrol, Kab. Indramayu 45258</span>
+          <span id="topbarAddress">Jl. Raya Bugel Blok Badak, Kec. Patrol, Kab. Indramayu 45258</span>
         </span>
       </div>
       <div>
-        <a href="mailto:smknsatupatrol10@yahoo.co.id" class="topbar-item">
+        <a href="mailto:smknsatupatrol10@yahoo.co.id" class="topbar-item" id="topbarEmailLink">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="5" width="18" height="14" rx="2" />
             <path d="m3 7 9 6 9-6" />
           </svg>
-          <span>smknsatupatrol10@yahoo.co.id</span>
+          <span id="topbarEmailText">smknsatupatrol10@yahoo.co.id</span>
         </a>
       </div>
     </div>
@@ -44,8 +44,8 @@
           <img src="../assets/img/logo-smkn1patrol.svg" alt="Logo SMKN 1 Patrol" class="brand-logo" />
         </div>
         <div class="brand-text">
-          <span class="brand-title">SMKN 1 PATROL-TERTIB</span>
-          <span>Kabupaten Indramayu • Jawa Barat</span>
+          <span class="brand-title" id="brandTitle">SMKN 1 PATROL-TERTIB</span>
+          <span id="brandSubtitle">Kabupaten Indramayu • Jawa Barat</span>
         </div>
       </a>
       <nav aria-label="Navigasi utama">
@@ -62,7 +62,7 @@
       </nav>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" title="Ubah Tema Gelap/Terang" aria-label="Ubah Tema">🌙</button>
-        <a href="spmb.html" class="btn btn-accent">Daftar PCMB</a>
+        <a href="spmb.html" class="btn btn-accent" id="navCtaBtn">Daftar PCMB</a>
         <button class="icon-btn hamburger" id="hamburgerBtn" type="button" aria-label="Buka Menu" aria-expanded="false" aria-controls="navMenu">☰</button>
       </div>
     </div>
@@ -78,8 +78,8 @@
             <span aria-hidden="true">/</span>
             <span>Kontak &amp; Lokasi</span>
           </nav>
-          <h1>Kontak &amp; Layanan Informasi Sekolah</h1>
-          <p>Sampaikan pertanyaan seputar PPDB/PCMB, kerja sama industri, atau layanan administrasi sekolah kepada kami.</p>
+          <h1 id="kontakHeroTitle">Kontak &amp; Layanan Informasi Sekolah</h1>
+          <p id="kontakHeroDesc">Sampaikan pertanyaan seputar PPDB/PCMB, kerja sama industri, atau layanan administrasi sekolah kepada kami.</p>
         </div>
       </div>
     </section>
@@ -121,7 +121,7 @@
 
           <article class="card card-static">
             <span class="section-tag">Informasi Kampus</span>
-            <h4>Lokasi Kampus SMKN 1 PATROL</h4>
+            <h4 id="kontakCampusTitle">Lokasi Kampus SMKN 1 PATROL</h4>
             <div class="contact-meta-grid">
               <div class="contact-meta-item">
                 <div class="contact-meta-icon" aria-hidden="true">
@@ -132,7 +132,7 @@
                 </div>
                 <div>
                   <strong>Alamat Sekolah</strong>
-                  <span>Jl. Raya Bugel Blok Badak RT.001/RW.001, Desa Bugel, Kec. Patrol, Kab. Indramayu, Jawa Barat 45258</span>
+                  <span id="kontakAddress">Jl. Raya Bugel Blok Badak RT.001/RW.001, Desa Bugel, Kec. Patrol, Kab. Indramayu, Jawa Barat 45258</span>
                 </div>
               </div>
               <div class="contact-meta-item">
@@ -144,7 +144,7 @@
                 </div>
                 <div>
                   <strong>Email Resmi</strong>
-                  <a href="mailto:smknsatupatrol10@yahoo.co.id">smknsatupatrol10@yahoo.co.id</a>
+                  <a id="kontakEmailLink" href="mailto:smknsatupatrol10@yahoo.co.id">smknsatupatrol10@yahoo.co.id</a>
                 </div>
               </div>
               <div class="contact-meta-item">
@@ -156,12 +156,12 @@
                 </div>
                 <div>
                   <strong>Jam Operasional</strong>
-                  <span>Senin – Jumat, 07.00 – 15.30 WIB</span>
+                  <span id="kontakHours">Senin – Jumat, 07.00 – 15.30 WIB</span>
                 </div>
               </div>
             </div>
 
-            <a href="https://maps.google.com/?q=SMKN+1+Patrol+Indramayu" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;">
+            <a id="kontakMapsLink" href="https://maps.google.com/?q=SMKN+1+Patrol+Indramayu" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;">
               Buka Lokasi di Google Maps ↗
             </a>
           </article>
@@ -177,15 +177,15 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>SMKN 1 PATROL</h4>
-          <p style="margin-bottom: 0.75rem;">
+          <h4 id="footerBrandTitle">SMKN 1 PATROL</h4>
+          <p id="footerDesc" style="margin-bottom: 0.75rem;">
             Sekolah Menengah Kejuruan Negeri di Kabupaten Indramayu yang berkomitmen mencetak lulusan terampil, disiplin, dan berdaya saing.
           </p>
-          <p style="font-size: 0.84rem;">NPSN: 20271077 • Kode Pos: 45258</p>
+          <p id="footerMeta" style="font-size: 0.84rem;">NPSN: 20271077 • Kode Pos: 45258</p>
         </div>
         <div>
           <h4>NAVIGASI</h4>
-          <ul>
+          <ul id="footerNavLinks">
             <li><a href="../index.html">Beranda</a></li>
             <li><a href="profil.html">Profil Sekolah</a></li>
             <li><a href="../index.html#jurusan">Kompetensi Keahlian</a></li>
@@ -194,7 +194,7 @@
         </div>
         <div>
           <h4>LAYANAN</h4>
-          <ul>
+          <ul id="footerServiceLinks">
             <li><a href="profil.html#lsp">LSP-P1 SMKN 1 PATROL</a></li>
             <li><a href="profil.html#bkk">Bursa Kerja Khusus (BKK)</a></li>
             <li><a href="kontak.html">Buku Tamu &amp; Pengaduan</a></li>
@@ -203,20 +203,19 @@
         </div>
         <div>
           <h4>ALAMAT &amp; KONTAK</h4>
-          <p style="margin-bottom: 0.5rem;">
+          <p id="footerAddress" style="margin-bottom: 0.5rem;">
             Jl. Raya Bugel Blok Badak RT.001/RW.001, Desa Bugel, Kec. Patrol, Kab. Indramayu, Jawa Barat 45258
           </p>
-          <p>Email: <a href="mailto:smknsatupatrol10@yahoo.co.id" style="color: #e2e8f0;">smknsatupatrol10@yahoo.co.id</a></p>
+          <p>Email: <a href="mailto:smknsatupatrol10@yahoo.co.id" id="footerEmailLink" style="color: #e2e8f0;">smknsatupatrol10@yahoo.co.id</a></p>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 SMKN 1 PATROL. Seluruh Hak Cipta Dilindungi.</span>
+        <span id="footerCopyright">© 2026 SMKN 1 PATROL. Seluruh Hak Cipta Dilindungi.</span>
         <a href="../index.html">← Kembali ke Beranda</a>
       </div>
     </div>
   </footer>
 
-  <script src="../assets/js/guestbook-db.js"></script>
-  <script src="../assets/js/main.js"></script>
+  <script type="module" src="../assets/js/main.js"></script>
 </body>
 </html>

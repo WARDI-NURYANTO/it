@@ -1,0 +1,351 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Global dynamic configuration, navigation menus, homepage sections, profile page, SPMB/PCMB info, and contact settings for SMKN 1 Patrol.",
+      "type": "object",
+      "properties": {
+        "profile": {
+          "type": "object",
+          "description": "School identity metadata (name, shortName, npsn, accreditation, address, email, website, tagline)."
+        },
+        "site": {
+          "type": "object",
+          "description": "Homepage text blocks and CTA labels."
+        },
+        "navLinks": {
+          "type": "array",
+          "description": "Top navbar menu links (max 15)."
+        },
+        "heroStats": {
+          "type": "array",
+          "description": "Hero highlight stats (max 10)."
+        },
+        "quickLinks": {
+          "type": "array",
+          "description": "Quick portal links in the hero card (max 15)."
+        },
+        "features": {
+          "type": "array",
+          "description": "Feature cards on homepage (max 12)."
+        },
+        "footerNavLinks": {
+          "type": "array",
+          "description": "Footer navigation links (max 12)."
+        },
+        "footerServiceLinks": {
+          "type": "array",
+          "description": "Footer service links (max 12)."
+        },
+        "profilPage": {
+          "type": "object",
+          "description": "Dynamic content for Profil Sekolah page (visi, misi, lsp, bkk)."
+        },
+        "spmbPage": {
+          "type": "object",
+          "description": "Dynamic content for Info PCMB/PPDB page (status, schedule, steps, tracks, documents)."
+        },
+        "kontakPage": {
+          "type": "object",
+          "description": "Dynamic content for Kontak page (operationalHours, mapsUrl, helpdeskNote, purposes)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when siteConfig was last updated."
+        }
+      },
+      "required": ["profile", "site", "updatedAt"]
+    },
+    "Major": {
+      "title": "Major",
+      "description": "Academic vocational concentration / program keahlian offered at SMKN 1 Patrol.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Short program code such as TJKT/TKJ."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["tik", "teknologi", "bisnis", "pariwisata"],
+          "description": "Department category key."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150,
+          "description": "Full major name."
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Study duration."
+        },
+        "desc": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Program description."
+        },
+        "careers": {
+          "type": "array",
+          "description": "List of career prospects (max 12)."
+        },
+        "order": {
+          "type": "number",
+          "description": "Display order."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["code", "category", "name", "duration", "desc", "careers", "createdAt", "updatedAt"]
+    },
+    "NewsItem": {
+      "title": "NewsItem",
+      "description": "School announcement or news article.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 240
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "date": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 600
+        },
+        "content": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 5000
+        },
+        "isNewUpload": {
+          "type": "boolean"
+        },
+        "uploadedAt": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "category", "date", "summary", "content", "createdAt", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "School activity photo documentation.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "date": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "image": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600000
+        },
+        "order": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "category", "date", "image", "createdAt", "updatedAt"]
+    },
+    "GuestbookEntry": {
+      "title": "GuestbookEntry",
+      "description": "Visitor inquiry or guestbook message containing PII.",
+      "type": "object",
+      "properties": {
+        "nama": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "kontak": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "keperluan": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "pesan": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Baru", "Dibaca", "Selesai"]
+        },
+        "dateLabel": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["nama", "kontak", "keperluan", "pesan", "status", "dateLabel", "createdAt"]
+    },
+    "SpmbRegistration": {
+      "title": "SpmbRegistration",
+      "description": "Online pre-registration / PCMB applicant inquiry containing PII.",
+      "type": "object",
+      "properties": {
+        "namaLengkap": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "asalSekolah": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "nisn": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9]{0,20}$"
+        },
+        "kontak": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 80
+        },
+        "jalur": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "jurusanPilihan": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "catatan": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Menunggu Verifikasi", "Terverifikasi", "Diterima", "Perlu Perbaikan"]
+        },
+        "dateLabel": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["namaLengkap", "asalSekolah", "kontak", "jalur", "jurusanPilihan", "status", "dateLabel", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized school administrator document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Global dynamic school website configuration and multi-page CMS content."
+    },
+    "/majors/{majorId}": {
+      "schema": { "$ref": "#/entities/Major" },
+      "description": "Dynamic list of vocational majors/programs."
+    },
+    "/news/{newsId}": {
+      "schema": { "$ref": "#/entities/NewsItem" },
+      "description": "Dynamic school announcements and news articles."
+    },
+    "/gallery/{galleryId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Dynamic school activity photo gallery."
+    },
+    "/guestbook/{entryId}": {
+      "schema": { "$ref": "#/entities/GuestbookEntry" },
+      "description": "Visitor guestbook entries (public create, admin-only read/manage)."
+    },
+    "/spmbRegistrations/{regId}": {
+      "schema": { "$ref": "#/entities/SpmbRegistration" },
+      "description": "Online PCMB/SPMB applicant inquiries (public create, admin-only read/manage)."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role records for RBAC."
+    }
+  }
+}

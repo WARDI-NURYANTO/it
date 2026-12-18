@@ -225,6 +225,12 @@
           <h2 id="newsTitle">BERITA &amp; INFO TERBARU</h2>
           <p id="newsDesc">Informasi terkini seputar kegiatan akademik, kesiswaan, LSP, dan Bursa Kerja Khusus.</p>
         </div>
+        <div class="news-toolbar">
+          <input type="search" id="newsSearchInput" class="form-control news-search-input" placeholder="Cari berita atau pengumuman..." aria-label="Cari berita atau pengumuman" />
+          <select id="newsCategoryFilter" class="form-control news-category-select" aria-label="Filter kategori berita">
+            <option value="all">Semua Kategori</option>
+          </select>
+        </div>
         <div class="grid-3" id="newsGrid"></div>
       </div>
     </section>
@@ -233,10 +239,11 @@
     <section class="section section-alt" id="galeri">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">DOKUMENTASI SEKOLAH</span>
-          <h2>FOTO KEGIATAN SMK</h2>
-          <p>Momen kegiatan pembelajaran, prestasi, kerja sama industri, dan kehidupan sekolah SMKN 1 PATROL.</p>
+          <span class="section-tag" id="galleryTag">DOKUMENTASI SEKOLAH</span>
+          <h2 id="galleryTitle">FOTO KEGIATAN SMK</h2>
+          <p id="galleryDesc">Momen kegiatan pembelajaran, prestasi, kerja sama industri, dan kehidupan sekolah SMKN 1 PATROL.</p>
         </div>
+        <div class="filter-bar" id="galleryFilterBar" role="group" aria-label="Filter kategori galeri"></div>
         <div class="gallery-grid" id="galleryGrid"></div>
       </div>
     </section>
@@ -332,7 +339,6 @@
     </div>
   </div>
 
-  <script src="data/school-data.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

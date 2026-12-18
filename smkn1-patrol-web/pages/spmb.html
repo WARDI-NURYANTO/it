@@ -3,34 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Informasi PCMB / PPDB SMK Negeri 1 Patrol Indramayu - Jalur pendaftaran, persyaratan dokumen, dan alur seleksi siswa baru." />
+  <meta name="description" content="Informasi PCMB / PPDB SMK Negeri 1 Patrol Indramayu - Jalur pendaftaran, persyaratan dokumen, dan formulir pra-pendaftaran online." />
   <title>INFO PCMB / PPDB | SMKN 1 PATROL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
-<body>
+<body data-page="spmb">
   <!-- Topbar -->
   <div class="topbar">
     <div class="container">
       <div class="topbar-info">
-        <span class="topbar-badge">NPSN: 20271077</span>
+        <span class="topbar-badge" id="topbarNpsn">NPSN: 20271077</span>
         <span class="topbar-item">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
             <circle cx="12" cy="10" r="2.5" />
           </svg>
-          <span>Jl. Raya Bugel Blok Badak, Kec. Patrol, Kab. Indramayu 45258</span>
+          <span id="topbarAddress">Jl. Raya Bugel Blok Badak, Kec. Patrol, Kab. Indramayu 45258</span>
         </span>
       </div>
       <div>
-        <a href="mailto:smknsatupatrol10@yahoo.co.id" class="topbar-item">
+        <a href="mailto:smknsatupatrol10@yahoo.co.id" class="topbar-item" id="topbarEmailLink">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="5" width="18" height="14" rx="2" />
             <path d="m3 7 9 6 9-6" />
           </svg>
-          <span>smknsatupatrol10@yahoo.co.id</span>
+          <span id="topbarEmailText">smknsatupatrol10@yahoo.co.id</span>
         </a>
       </div>
     </div>
@@ -44,8 +44,8 @@
           <img src="../assets/img/logo-smkn1patrol.svg" alt="Logo SMKN 1 Patrol" class="brand-logo" />
         </div>
         <div class="brand-text">
-          <span class="brand-title">SMKN 1 PATROL-TERTIB</span>
-          <span>Kabupaten Indramayu • Jawa Barat</span>
+          <span class="brand-title" id="brandTitle">SMKN 1 PATROL-TERTIB</span>
+          <span id="brandSubtitle">Kabupaten Indramayu • Jawa Barat</span>
         </div>
       </a>
       <nav aria-label="Navigasi utama">
@@ -62,7 +62,7 @@
       </nav>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" title="Ubah Tema Gelap/Terang" aria-label="Ubah Tema">🌙</button>
-        <a href="kontak.html" class="btn btn-accent">Hubungi Panitia</a>
+        <a href="kontak.html" class="btn btn-accent" id="navCtaBtn">Hubungi Panitia</a>
         <button class="icon-btn hamburger" id="hamburgerBtn" type="button" aria-label="Buka Menu" aria-expanded="false" aria-controls="navMenu">☰</button>
       </div>
     </div>
@@ -78,8 +78,14 @@
             <span aria-hidden="true">/</span>
             <span>INFO PCMB</span>
           </nav>
-          <h1>INFO PCMB / PPDB SMKN 1 PATROL</h1>
-          <p>Panduan jalur pendaftaran, berkas persyaratan, dan tahapan seleksi calon peserta didik baru sesuai ketentuan Disdik Jawa Barat.</p>
+          <h1 id="spmbHeroTitle">INFO PCMB / PPDB SMKN 1 PATROL</h1>
+          <p id="spmbHeroDesc">Panduan jalur pendaftaran, berkas persyaratan, dan tahapan seleksi calon peserta didik baru sesuai ketentuan Disdik Jawa Barat.</p>
+          <div class="spmb-status-banner" id="spmbStatusBanner">
+            <span class="spmb-status-pill" id="spmbStatusBadge">Pendaftaran Dibuka</span>
+            <strong id="spmbAcademicYear">Tahun Pelajaran 2026/2027</strong>
+            <span aria-hidden="true">•</span>
+            <span id="spmbScheduleText">Gelombang I &amp; II • Senin – Jumat, pukul 08.00 – 14.00 WIB</span>
+          </div>
         </div>
       </div>
     </section>
@@ -87,12 +93,12 @@
     <section class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Alur Pendaftaran</span>
-          <h2>3 Langkah Mudah Mendaftar</h2>
-          <p>Ikuti tahapan berikut agar proses pendaftaran berjalan lancar dan tepat waktu.</p>
+          <span class="section-tag" id="spmbStepsTag">Alur Pendaftaran</span>
+          <h2 id="spmbStepsTitle">3 Langkah Mudah Mendaftar</h2>
+          <p id="spmbStepsDesc">Ikuti tahapan berikut agar proses pendaftaran berjalan lancar dan tepat waktu.</p>
         </div>
 
-        <div class="grid-3" style="margin-bottom: 2.5rem;">
+        <div class="grid-3" id="spmbStepsGrid" style="margin-bottom: 2.5rem;">
           <article class="card">
             <div class="step-badge">01</div>
             <h4>Persiapan Dokumen</h4>
@@ -114,7 +120,7 @@
           <article class="card card-static">
             <span class="section-tag">Jalur Penerimaan</span>
             <h4>Jalur Pendaftaran Resmi</h4>
-            <ul class="check-list" style="margin-top: 1rem;">
+            <ul class="check-list" id="spmbTracksList" style="margin-top: 1rem;">
               <li><span class="check-dot" aria-hidden="true">✓</span><span><strong>Jalur Afirmasi:</strong> Diperuntukkan bagi calon murid dari keluarga ekonomi tidak mampu (KETM) atau penyandang disabilitas.</span></li>
               <li><span class="check-dot" aria-hidden="true">✓</span><span><strong>Jalur Prestasi:</strong> Berdasarkan nilai rapor semester 1–5 maupun prestasi akademik/non-akademik.</span></li>
               <li><span class="check-dot" aria-hidden="true">✓</span><span><strong>Jalur Perpindahan Tugas:</strong> Bagi putra/putri orang tua/wali yang berpindah tugas atau anak guru.</span></li>
@@ -125,7 +131,7 @@
           <article class="card card-static">
             <span class="section-tag">Kelengkapan Berkas</span>
             <h4>Daftar Dokumen Umum</h4>
-            <ul class="check-list" style="margin-top: 1rem;">
+            <ul class="check-list" id="spmbDocsList" style="margin-top: 1rem;">
               <li><span class="check-dot" aria-hidden="true">✓</span><span>Ijazah / Surat Keterangan Lulus (SKL) SMP/MTs sederajat.</span></li>
               <li><span class="check-dot" aria-hidden="true">✓</span><span>Kartu Keluarga (KK) asli dan fotokopi yang berlaku.</span></li>
               <li><span class="check-dot" aria-hidden="true">✓</span><span>Akta Kelahiran dan KTP Orang Tua / Wali.</span></li>
@@ -135,11 +141,51 @@
           </article>
         </div>
 
+        <!-- Formulir Pra-Pendaftaran Online PCMB -->
+        <article class="card card-static spmb-form-card" id="daftar-online">
+          <span class="section-tag">Pra-Pendaftaran Online</span>
+          <h4>Formulir Minat &amp; Pendataan Calon Murid Baru (PCMB)</h4>
+          <p>Daftarkan data awal Anda agar panitia PCMB SMKN 1 Patrol dapat menghubungi dan membantu proses verifikasi berkas.</p>
+          <form id="spmbInterestForm" class="spmb-form-grid">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="spmbNama">Nama Lengkap Calon Siswa</label>
+              <input type="text" id="spmbNama" class="form-control" placeholder="Sesuai ijazah / akta kelahiran" required />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="spmbAsalSekolah">Asal Sekolah (SMP / MTs)</label>
+              <input type="text" id="spmbAsalSekolah" class="form-control" placeholder="Contoh: SMPN 1 Patrol" required />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="spmbNisn">NISN (Opsional)</label>
+              <input type="text" id="spmbNisn" class="form-control" inputmode="numeric" pattern="[0-9]*" maxlength="20" placeholder="10 digit angka NISN" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="spmbKontak">No. WhatsApp / Email Aktif</label>
+              <input type="text" id="spmbKontak" class="form-control" placeholder="Contoh: 0812xxxxxxxx" required />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="spmbJalur">Jalur Pendaftaran</label>
+              <select id="spmbJalur" class="form-control" required></select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="spmbJurusan">Pilihan Program Keahlian</label>
+              <select id="spmbJurusan" class="form-control" required></select>
+            </div>
+            <div class="form-group spmb-form-full" style="margin-bottom:0;">
+              <label for="spmbCatatan">Catatan / Pertanyaan (Opsional)</label>
+              <textarea id="spmbCatatan" rows="3" class="form-control" placeholder="Tulis pertanyaan atau catatan tambahan untuk panitia PCMB..."></textarea>
+            </div>
+            <div class="spmb-form-full">
+              <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Data Pra-Pendaftaran PCMB</button>
+            </div>
+          </form>
+        </article>
+
         <div class="cta-banner">
           <div class="cta-banner-text">
-            <span class="cta-banner-eyebrow">Posko Layanan Informasi</span>
-            <h2>Butuh Bantuan Pendaftaran?</h2>
-            <p>Tim Sekretariat CMB SMKN 1 PATROL siap membantu calon siswa dan orang tua setiap hari kerja pukul 08.00 – 14.00 WIB di Jl. Raya Bugel Blok Badak, Patrol.</p>
+            <span class="cta-banner-eyebrow" id="spmbPoskoEyebrow">Posko Layanan Informasi</span>
+            <h2 id="spmbPoskoTitle">Butuh Bantuan Pendaftaran?</h2>
+            <p id="spmbPoskoDesc">Tim Sekretariat PCMB SMKN 1 PATROL siap membantu calon siswa dan orang tua setiap hari kerja pukul 08.00 – 14.00 WIB di Jl. Raya Bugel Blok Badak, Patrol.</p>
           </div>
           <div class="cta-banner-actions">
             <a href="kontak.html" class="btn btn-accent">Hubungi Panitia PCMB</a>
@@ -150,29 +196,31 @@
     </section>
   </main>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>SMKN 1 PATROL</h4>
-          <p style="margin-bottom: 0.75rem;">
+          <h4 id="footerBrandTitle">SMKN 1 PATROL</h4>
+          <p id="footerDesc" style="margin-bottom: 0.75rem;">
             Sekolah Menengah Kejuruan Negeri di Kabupaten Indramayu yang berkomitmen mencetak lulusan terampil, disiplin, dan berdaya saing.
           </p>
-          <p style="font-size: 0.84rem;">NPSN: 20271077 • Kode Pos: 45258</p>
+          <p id="footerMeta" style="font-size: 0.84rem;">NPSN: 20271077 • Kode Pos: 45258</p>
         </div>
         <div>
           <h4>Navigasi</h4>
-          <ul>
+          <ul id="footerNavLinks">
             <li><a href="../index.html">Beranda</a></li>
             <li><a href="profil.html">Profil Sekolah</a></li>
             <li><a href="../index.html#jurusan">Kompetensi Keahlian</a></li>
-            <li><a href="spmb.html">Informasi CMB</a></li>
+            <li><a href="spmb.html">Informasi PCMB</a></li>
           </ul>
         </div>
         <div>
           <h4>Layanan</h4>
-          <ul>
+          <ul id="footerServiceLinks">
             <li><a href="profil.html#lsp">LSP-P1 SMKN 1 PATROL</a></li>
             <li><a href="profil.html#bkk">Bursa Kerja Khusus (BKK)</a></li>
             <li><a href="kontak.html">Buku Tamu &amp; Pengaduan</a></li>
@@ -181,19 +229,19 @@
         </div>
         <div>
           <h4>Alamat &amp; Kontak</h4>
-          <p style="margin-bottom: 0.5rem;">
+          <p id="footerAddress" style="margin-bottom: 0.5rem;">
             Jl. Raya Bugel Blok Badak RT.001/RW.001, Desa Bugel, Kec. Patrol, Kab. Indramayu, Jawa Barat 45258
           </p>
-          <p>Email: <a href="mailto:smknsatupatrol10@yahoo.co.id" style="color: #e2e8f0;">smknsatupatrol10@yahoo.co.id</a></p>
+          <p>Email: <a href="mailto:smknsatupatrol10@yahoo.co.id" id="footerEmailLink" style="color: #e2e8f0;">smknsatupatrol10@yahoo.co.id</a></p>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 SMKN 1 PATROL. Seluruh Hak Cipta Dilindungi.</span>
+        <span id="footerCopyright">© 2026 SMKN 1 PATROL. Seluruh Hak Cipta Dilindungi.</span>
         <a href="../index.html">← Kembali ke Beranda</a>
       </div>
     </div>
   </footer>
 
-  <script src="../assets/js/main.js"></script>
+  <script type="module" src="../assets/js/main.js"></script>
 </body>
 </html>
