@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Website Resmi SMKN 1 Patrol - Kabupaten Indramayu, Jawa Barat. Informasi Profil Sekolah, Konsentrasi Keahlian, SPMB/PPDB, BKK, dan Layanan Siswa." />
+  <title>SMKN 1 PATROL | Sekolah Menengah Kejuruan Negeri Indramayu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-info">
+        <span class="topbar-badge" id="topbarNpsn">NPSN: 20271077</span>
+        <span class="topbar-item">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <span id="topbarAddress">Jl. Raya Bugel Blok Badak, Kec. Patrol, Kab. Indramayu 45258</span>
+        </span>
+      </div>
+      <div>
+        <a href="mailto:smknsatupatrol10@yahoo.co.id" class="topbar-item" id="topbarEmailLink">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+          <span id="topbarEmailText">smknsatupatrol10@yahoo.co.id</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <div class="brand-logo-wrap">
+          <img src="assets/img/logo-smkn1patrol.svg" alt="Logo SMKN 1 Patrol" class="brand-logo" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title" id="brandTitle" style="font-weight: 700;">SMKN 1 PATROL</span>
+          <span id="brandSubtitle">Kabupaten Indramayu • Jawa Barat</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link active">Beranda</a></li>
+          <li><a href="pages/profil.html" class="nav-link">Profil</a></li>
+          <li><a href="#jurusan" class="nav-link">Jurusan</a></li>
+          <li><a href="pages/spmb.html" class="nav-link">Info PCMB</a></li>
+          <li><a href="#berita" class="nav-link">Pengumuman</a></li>
+          <li><a href="pages/kontak.html" class="nav-link">Kontak</a></li>
+          <li><a href="login.html" class="nav-link">Admin</a></li>
+          <li class="nav-mobile-cta"><a href="pages/spmb.html" class="btn btn-accent">Daftar PCMB</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="Ubah Tema Gelap/Terang" aria-label="Ubah Tema">🌙</button>
+        <a href="pages/spmb.html" class="btn btn-accent" id="navCtaBtn">Daftar SPMB</a>
+        <button class="icon-btn hamburger" id="hamburgerBtn" type="button" aria-label="Buka Menu" aria-expanded="false" aria-controls="navMenu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+            <span id="heroPillText">Sekolah Vokasi Unggulan di Pantura Indramayu</span>
+          </div>
+          <p class="hero-kicker" id="heroKicker">Wujudkan Masa Depan Cerah Bersama</p>
+          <h1><span id="heroTitle">SMKN 1 PATROL</span></h1>
+          <p class="hero-desc" id="heroDesc">
+            Membentuk lulusan kompeten, berakhlak mulia, dan siap bersaing di dunia kerja maupun wirausaha melalui pembelajaran berbasis praktik industri dan sertifikasi LSP-P1.
+          </p>
+          <div class="hero-cta">
+            <a href="#jurusan" class="btn btn-accent" id="heroPrimaryBtn">Jelajahi Program Keahlian</a>
+            <a href="pages/profil.html" class="btn btn-outline-light" id="heroSecondaryBtn">Profil Sekolah</a>
+          </div>
+          <div class="hero-stats" id="heroStatsGrid">
+            <div class="stat-item">
+              <strong>B</strong>
+              <span>Akreditasi Sekolah</span>
+            </div>
+            <div class="stat-item">
+              <strong>LSP-P1</strong>
+              <span>Sertifikasi BNSP</span>
+            </div>
+            <div class="stat-item">
+              <strong>BKK</strong>
+              <span>Penyaluran Kerja Industri</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Portal Akses Cepat">
+          <div class="hero-card-header">
+            <strong id="quickPortalTitle">Portal Akses Cepat</strong>
+            <span class="status-dot" id="quickPortalStatus">Aktif</span>
+          </div>
+          <div class="quick-links-list" id="quickLinksList">
+            <a href="pages/spmb.html" class="quick-link-item">
+              <div>
+                <strong>INFO PCMB / PPDB</strong>
+                <div class="quick-link-sub">Syarat, jadwal, dan alur pendaftaran siswa baru</div>
+              </div>
+              <span class="quick-link-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="pages/profil.html#lsp" class="quick-link-item">
+              <div>
+                <strong>LSP-P1 SMKN 1 PATROL</strong>
+                <div class="quick-link-sub">Uji kompetensi &amp; sertifikasi profesi siswa</div>
+              </div>
+              <span class="quick-link-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="pages/profil.html#bkk" class="quick-link-item">
+              <div>
+                <strong>Bursa Kerja Khusus (BKK)</strong>
+                <div class="quick-link-sub">Info lowongan kerja &amp; rekrutmen alumni</div>
+              </div>
+              <span class="quick-link-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="https://dapodik.operatorsmkn1patrol.web.id" target="_blank" rel="noopener" class="quick-link-item">
+              <div>
+                <strong>Link &amp; Dapodik 2027b</strong>
+                <div class="quick-link-sub">Layanan data pokok pendidikan internal</div>
+              </div>
+              <span class="quick-link-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://erapor.operatorsmkn1patrol.web.id/login" target="_blank" rel="noopener" class="quick-link-item">
+              <div>
+                <strong>Link &amp; E-RaporSMK 805</strong>
+                <div class="quick-link-sub">Layanan penilaian dan rapor digital SMK</div>
+              </div>
+              <span class="quick-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Keunggulan -->
+    <section class="section" id="keunggulan">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" id="featuresTag">Mengapa Memilih Kami</span>
+          <h2 id="featuresTitle">Pendidikan Vokasi yang Ramah, Modern &amp; Relevan</h2>
+          <p id="featuresDesc">Lingkungan belajar kondusif di Kecamatan Patrol dengan dukungan bengkel praktik dan kemitraan industri.</p>
+        </div>
+        <div class="grid-3" id="featuresGrid">
+          <article class="card">
+            <div class="card-icon">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+            </div>
+            <h4>Pembelajaran Berbasis Praktik</h4>
+            <p>Kurikulum Merdeka yang selaras dengan kebutuhan Dunia Usaha dan Dunia Industri (DUDI) melalui praktik bengkel dan PKL.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon card-icon-teal">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+              </svg>
+            </div>
+            <h4>Sertifikasi Kompetensi BNSP</h4>
+            <p>Siswa berkesempatan mengikuti uji kompetensi melalui LSP-P1 untuk memperoleh sertifikat keahlian resmi tingkat nasional.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon card-icon-amber">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h4>BKK &amp; Kemitraan Industri</h4>
+            <p>Pendampingan karir, bimbingan kesiapan kerja, dan fasilitasi rekrutmen langsung bersama perusahaan mitra.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Keahlian -->
+    <section class="section section-alt" id="jurusan">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" id="majorsTag">KOMPETENSI KEAHLIAN</span>
+          <h2 id="majorsTitle">JURUSAN SMKN 1 PATROL</h2>
+          <p id="majorsDesc">Pilih bidang keahlian sesuai minat dan bakatmu untuk mempersiapkan karir profesional maupun kuliah.</p>
+        </div>
+
+        <div class="filter-bar" id="majorsFilterBar" role="group" aria-label="Filter bidang keahlian">
+          <button class="filter-btn active" data-filter="all" type="button">Semua Bidang</button>
+          <button class="filter-btn" data-filter="tik" type="button">Teknologi Informasi</button>
+          <button class="filter-btn" data-filter="teknologi" type="button">Teknologi &amp; Rekayasa</button>
+        </div>
+
+        <div class="grid-3" id="majorsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Berita & Pengumuman -->
+    <section class="section" id="berita">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" id="newsTag">KABAR SEKOLAH</span>
+          <h2 id="newsTitle">BERITA &amp; INFO TERBARU</h2>
+          <p id="newsDesc">Informasi terkini seputar kegiatan akademik, kesiswaan, LSP, dan Bursa Kerja Khusus.</p>
+        </div>
+        <div class="grid-3" id="newsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Dokumentasi Foto Kegiatan -->
+    <section class="section section-alt" id="galeri">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">DOKUMENTASI SEKOLAH</span>
+          <h2>FOTO KEGIATAN SMK</h2>
+          <p>Momen kegiatan pembelajaran, prestasi, kerja sama industri, dan kehidupan sekolah SMKN 1 PATROL.</p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-banner-text">
+            <span class="cta-banner-eyebrow" id="ctaEyebrow">Siap Bergabung Menjadi Bagian Dari</span>
+            <h2 id="ctaTitle">SMKN 1 PATROL</h2>
+            <p id="ctaDesc">Lihat persyaratan pendaftaran peserta didik baru atau hubungi tim layanan informasi sekolah kami.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="pages/spmb.html" class="btn btn-accent" id="ctaPrimaryBtn">Panduan SPMB</a>
+            <a href="pages/kontak.html" class="btn btn-outline-light" id="ctaSecondaryBtn">Hubungi Kami</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal Galeri Foto -->
+    <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+      <div class="modal-box gallery-modal-box">
+        <div class="gallery-modal-header">
+          <div>
+            <span id="galleryModalMeta"></span>
+            <h3 id="galleryModalTitle"></h3>
+          </div>
+          <button class="icon-btn" id="closeGalleryModalBtn" type="button" aria-label="Tutup">✕</button>
+        </div>
+        <img id="galleryModalImage" src="" alt="" />
+        <p id="galleryModalCaption"></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 id="footerBrandTitle">SMKN 1 PATROL</h4>
+          <p id="footerDesc" style="margin-bottom: 0.75rem;">
+            Sekolah Menengah Kejuruan Negeri di Kabupaten Indramayu yang berkomitmen mencetak lulusan terampil, disiplin, dan berdaya saing.
+          </p>
+          <p id="footerMeta" style="font-size: 0.84rem;">NPSN: 20271077 • Kode Pos: 45258</p>
+        </div>
+        <div>
+          <h4>NAVIGASI</h4>
+          <ul id="footerNavLinks">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="pages/profil.html">Profil Sekolah</a></li>
+            <li><a href="#jurusan">Kompetensi Keahlian</a></li>
+            <li><a href="pages/spmb.html">Informasi PCMB</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>LAYANAN</h4>
+          <ul id="footerServiceLinks">
+            <li><a href="pages/profil.html#lsp">LSP-P1 SMKN 1 PATROL</a></li>
+            <li><a href="pages/profil.html#bkk">Bursa Kerja Khusus (BKK)</a></li>
+            <li><a href="pages/kontak.html">Buku Tamu &amp; Pengaduan</a></li>
+            <li><a href="login.html">Portal Admin</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>ALAMAT &amp; KONTAK</h4>
+          <p id="footerAddress" style="margin-bottom: 0.5rem;">
+            Jl. Raya Bugel Blok Badak RT.001/RW.001, Desa Bugel, Kec. Patrol, Kab. Indramayu, Jawa Barat 45258
+          </p>
+          <p>Email: <a href="mailto:smknsatupatrol10@yahoo.co.id" id="footerEmailLink" style="color: #e2e8f0;">smknsatupatrol10@yahoo.co.id</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footerCopyright">© 2026 SMKN 1 PATROL. Seluruh Hak Cipta Dilindungi.</span>
+        <span id="footerCredit">Portal Informasi SMK • Wardi Nuryanto, S.Pd.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Berita -->
+  <div class="modal-backdrop" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:0.85rem;">
+        <div>
+          <div id="modalMeta" style="font-size:0.8rem; color:var(--secondary); font-weight:700; margin-bottom:0.35rem;"></div>
+          <h4 id="modalTitle" style="font-size:1.25rem; line-height:1.35;"></h4>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <p id="modalBody" style="color:var(--text-muted); line-height:1.75;"></p>
+    </div>
+  </div>
+
+  <script src="data/school-data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

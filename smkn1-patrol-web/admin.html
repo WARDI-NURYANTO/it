@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Admin - SMKN 1 PATROL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/admin-responsive.css" />
+</head>
+<body class="admin-body dashboard-body">
+  <div class="admin-dashboard">
+    <header class="navbar admin-header">
+      <div class="container nav-wrapper admin-header-content">
+        <a href="index.html" class="brand admin-navbar-brand">
+          <div class="brand-logo-wrap">
+            <img src="assets/img/logo-smkn1patrol.svg" alt="Logo SMKN 1 Patrol" class="brand-logo" />
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Dashboard Admin</span>
+            <span>Kelola semua menu &amp; konten website</span>
+          </div>
+        </a>
+        <nav class="admin-top-nav" aria-label="Navigasi dashboard">
+          <ul class="nav-menu admin-nav-menu">
+            <li><button class="nav-link admin-nav-button active" data-view="dashboard" type="button">Dashboard</button></li>
+            <li><button class="nav-link admin-nav-button" data-view="site" type="button">Menu &amp; Konten</button></li>
+            <li><button class="nav-link admin-nav-button" data-view="news" type="button">Pengumuman</button></li>
+            <li><button class="nav-link admin-nav-button" data-view="majors" type="button">Jurusan</button></li>
+            <li><button class="nav-link admin-nav-button" data-view="gallery" type="button">Galeri Foto</button></li>
+            <li><button class="nav-link admin-nav-button" data-view="guestbook" type="button">Buku Tamu</button></li>
+            <li><a href="index.html" class="nav-link admin-nav-button">Website</a></li>
+          </ul>
+        </nav>
+        <button class="icon-btn admin-theme-toggle-header" data-theme-toggle type="button" aria-label="Ubah tema">🌙</button>
+        <button class="btn admin-logout" id="logoutBtn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <!-- View: Dashboard -->
+      <section class="admin-view" id="dashboardView">
+        <div class="admin-toolbar admin-dashboard-hero">
+          <div>
+            <span class="admin-eyebrow">Dashboard</span>
+            <h1>Selamat Datang, Admin</h1>
+            <p>Kelola seluruh menu navigasi, konten halaman utama, berita, dan jurusan SMKN 1 Patrol.</p>
+          </div>
+          <button class="btn admin-reset" id="resetBtn" type="button">↻ Kembalikan Data Awal</button>
+        </div>
+
+        <div class="admin-stat-grid">
+          <article class="admin-stat-card">
+            <div class="admin-stat-icon" aria-hidden="true">📰</div>
+            <div>
+              <span>Total Berita &amp; Pengumuman</span>
+              <strong id="newsCount">0</strong>
+              <small>Ditampilkan di beranda website</small>
+            </div>
+          </article>
+          <article class="admin-stat-card admin-stat-major">
+            <div class="admin-stat-icon" aria-hidden="true">🎓</div>
+            <div>
+              <span>Total Program Keahlian</span>
+              <strong id="majorsCount">0</strong>
+              <small>Kompetensi keahlian aktif</small>
+            </div>
+          </article>
+          <article class="admin-stat-card">
+            <div class="admin-stat-icon" aria-hidden="true">📷</div>
+            <div>
+              <span>Dokumentasi Foto</span>
+              <strong id="galleryCount">0</strong>
+              <small>Foto kegiatan di galeri beranda</small>
+            </div>
+          </article>
+          <article class="admin-stat-card">
+            <div class="admin-stat-icon" aria-hidden="true">🧭</div>
+            <div>
+              <span>Total Menu Navigasi &amp; Footer</span>
+              <strong id="menusCount">0</strong>
+              <small>Tautan navigasi header &amp; footer</small>
+            </div>
+          </article>
+          <article class="admin-stat-card admin-stat-major">
+            <div class="admin-stat-icon" aria-hidden="true">⚡</div>
+            <div>
+              <span>Akses Cepat &amp; Keunggulan</span>
+              <strong id="blocksCount">0</strong>
+              <small>Kartu portal, keunggulan &amp; statistik</small>
+            </div>
+          </article>
+          <article class="admin-stat-card">
+            <div class="admin-stat-icon" aria-hidden="true">📖</div>
+            <div>
+              <span>Pesan Buku Tamu</span>
+              <strong id="guestbookCount">0</strong>
+              <small>Tersimpan di database browser</small>
+            </div>
+          </article>
+        </div>
+
+        <div class="admin-profile-grid">
+          <article class="admin-profile-card">
+            <div class="admin-profile-icon" aria-hidden="true">🏫</div>
+            <div class="admin-profile-content">
+              <span class="admin-profile-label">Profil Sekolah</span>
+              <h2 id="schoolName">SMKN 1 PATROL</h2>
+              <p id="schoolIdentity">NPSN 20271077 • Terakreditasi B</p>
+              <small id="schoolAddress">Jl. Raya Bugel Blok Badak, Kec. Patrol, Kab. Indramayu</small>
+            </div>
+          </article>
+          <article class="admin-profile-card admin-operator-card">
+            <div class="admin-profile-icon" aria-hidden="true">👤</div>
+            <div class="admin-profile-content">
+              <span class="admin-profile-label">Operator Website</span>
+              <h2>Wardi Nuryanto, S.Pd.</h2>
+              <p>Pengelola Konten &amp; Website Sekolah</p>
+              <small>SMKN 1 PATROL • Kabupaten Indramayu</small>
+            </div>
+          </article>
+        </div>
+
+        <div class="admin-section-heading">
+          <div>
+            <h2>Aksi Cepat</h2>
+            <p>Tambahkan atau perbarui menu dan konten beranda langsung dari dashboard.</p>
+          </div>
+        </div>
+        <div class="admin-quick-actions">
+          <button type="button" data-open-view="news">
+            <span aria-hidden="true">+</span>
+            <strong>Tambah Berita Baru</strong>
+            <small>Publikasikan kabar sekolah dengan draf EYD &amp; kalender Hijriah</small>
+          </button>
+          <button type="button" data-open-view="majors">
+            <span aria-hidden="true">+</span>
+            <strong>Tambah Program Keahlian</strong>
+            <small>Tambahkan informasi jurusan dan prospek karir</small>
+          </button>
+          <button type="button" data-open-view="gallery">
+            <span aria-hidden="true">📷</span>
+            <strong>Tambah Dokumentasi Foto</strong>
+            <small>Unggah foto kegiatan atau gunakan URL gambar</small>
+          </button>
+          <button type="button" data-open-view="site" data-subtab-target="siteMenus">
+            <span aria-hidden="true">🧭</span>
+            <strong>Kelola Menu Navigasi &amp; Footer</strong>
+            <small>Tambah, ubah, urutkan, atau hapus menu halaman utama</small>
+          </button>
+          <button type="button" data-open-view="site" data-subtab-target="siteTexts">
+            <span aria-hidden="true">✎</span>
+            <strong>Ubah Teks Hero, CTA &amp; Identitas</strong>
+            <small>Edit topbar, banner hero, judul section, dan footer</small>
+          </button>
+          <button type="button" data-open-view="guestbook">
+            <span aria-hidden="true">📥</span>
+            <strong>Database Buku Tamu</strong>
+            <small>Lihat pesan masuk dan download laporan CSV/JSON</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- View: Menu & Konten Beranda -->
+      <section class="admin-view" id="siteView" hidden>
+        <div class="admin-toolbar">
+          <div>
+            <span class="admin-eyebrow">Pengaturan Halaman Utama</span>
+            <h1>Kelola Menu &amp; Konten Beranda</h1>
+            <p>Semua menu dan blok konten di halaman <code>index.html</code> dapat ditambah, diubah, atau dihapus di sini.</p>
+          </div>
+        </div>
+
+        <div class="admin-tabs" role="tablist" aria-label="Kategori konten beranda">
+          <button class="admin-tab active" data-subtab="siteTexts" type="button" role="tab" aria-selected="true">Teks &amp; Identitas</button>
+          <button class="admin-tab" data-subtab="siteMenus" type="button" role="tab" aria-selected="false">Menu Navigasi &amp; Footer</button>
+          <button class="admin-tab" data-subtab="siteQuickLinks" type="button" role="tab" aria-selected="false">Portal Akses Cepat</button>
+          <button class="admin-tab" data-subtab="siteFeatures" type="button" role="tab" aria-selected="false">Keunggulan &amp; Statistik</button>
+        </div>
+
+        <!-- Subtab 1: Teks & Identitas -->
+        <div class="admin-subview" id="siteTexts">
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <h2>Identitas, Hero, Judul Section, CTA &amp; Footer</h2>
+            </div>
+            <form id="siteContentForm" class="admin-form-grid"></form>
+          </div>
+        </div>
+
+        <!-- Subtab 2: Menu Navigasi & Footer -->
+        <div class="admin-subview admin-stack" id="siteMenus" hidden>
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <h2>Menu Navigasi Header</h2>
+              <button class="btn btn-primary btn-sm" id="addNavLinkBtn" type="button">+ Tambah Menu</button>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Label Menu</th><th>URL / Target</th><th>Buka Tab Baru</th><th>Aksi</th></tr></thead>
+                <tbody id="navLinksTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <h2>Menu Footer — Kolom Navigasi</h2>
+              <button class="btn btn-primary btn-sm" id="addFooterNavBtn" type="button">+ Tambah Link</button>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Label</th><th>URL / Target</th><th>Buka Tab Baru</th><th>Aksi</th></tr></thead>
+                <tbody id="footerNavTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <h2>Menu Footer — Kolom Layanan</h2>
+              <button class="btn btn-primary btn-sm" id="addFooterServiceBtn" type="button">+ Tambah Link</button>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Label</th><th>URL / Target</th><th>Buka Tab Baru</th><th>Aksi</th></tr></thead>
+                <tbody id="footerServiceTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab 3: Portal Akses Cepat -->
+        <div class="admin-subview" id="siteQuickLinks" hidden>
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <h2>Daftar Portal Akses Cepat (Hero Card)</h2>
+              <button class="btn btn-primary btn-sm" id="addQuickLinkBtn" type="button">+ Tambah Portal</button>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Judul Portal</th><th>Keterangan</th><th>Tautan</th><th>Aksi</th></tr></thead>
+                <tbody id="quickLinksTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab 4: Keunggulan & Statistik -->
+        <div class="admin-subview admin-stack" id="siteFeatures" hidden>
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <h2>Kartu Keunggulan Sekolah</h2>
+              <button class="btn btn-primary btn-sm" id="addFeatureBtn" type="button">+ Tambah Keunggulan</button>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Ikon</th><th>Judul Keunggulan</th><th>Deskripsi</th><th>Aksi</th></tr></thead>
+                <tbody id="featuresTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <h2>Statistik Hero (Badge Keunggulan Utama)</h2>
+              <button class="btn btn-primary btn-sm" id="addHeroStatBtn" type="button">+ Tambah Statistik</button>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Nilai Utama</th><th>Keterangan</th><th>Aksi</th></tr></thead>
+                <tbody id="heroStatsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Berita -->
+      <section class="admin-view" id="newsView" hidden>
+        <div class="admin-toolbar">
+          <div>
+            <span class="admin-eyebrow">Konten Website</span>
+            <h1>Kelola Berita</h1>
+            <p>Tambah, ubah, atau hapus berita yang tampil di halaman utama.</p>
+          </div>
+          <button class="btn btn-primary" id="addNewsBtn" type="button">+ Tambah Berita</button>
+        </div>
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <h2>Daftar Berita</h2>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Judul</th><th>Kategori</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+              <tbody id="newsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Jurusan -->
+      <section class="admin-view" id="majorsView" hidden>
+        <div class="admin-toolbar">
+          <div>
+            <span class="admin-eyebrow">Konten Website</span>
+            <h1>Kelola Jurusan</h1>
+            <p>Tambah, ubah, atau hapus program keahlian yang tampil di website.</p>
+          </div>
+          <button class="btn btn-primary" id="addMajorBtn" type="button">+ Tambah Jurusan</button>
+        </div>
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <h2>Daftar Jurusan</h2>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Kode</th><th>Nama Jurusan</th><th>Kategori</th><th>Aksi</th></tr></thead>
+              <tbody id="majorsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Dokumentasi Foto -->
+      <section class="admin-view" id="galleryView" hidden>
+        <div class="admin-toolbar">
+          <div>
+            <span class="admin-eyebrow">Dokumentasi Sekolah</span>
+            <h1>Galeri Foto Kegiatan</h1>
+            <p>Tambah, ubah, atau hapus foto kegiatan yang ditampilkan di halaman utama.</p>
+          </div>
+          <button class="btn btn-primary" id="addGalleryBtn" type="button">+ Tambah Foto</button>
+        </div>
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <h2>Daftar Dokumentasi Foto</h2>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Foto</th><th>Judul</th><th>Kategori</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+              <tbody id="galleryTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Database Buku Tamu -->
+      <section class="admin-view" id="guestbookView" hidden>
+        <div class="admin-toolbar">
+          <div>
+            <span class="admin-eyebrow">Database Pengunjung</span>
+            <h1>Database Buku Tamu</h1>
+            <p>Kelola pesan pengunjung dari halaman Kontak dan unduh data dalam format Excel (CSV) atau JSON.</p>
+          </div>
+          <div class="admin-guestbook-actions">
+            <button class="btn btn-primary" id="exportGuestbookCsvBtn" type="button">⬇ Download Excel (CSV)</button>
+            <button class="btn btn-outline" id="exportGuestbookJsonBtn" type="button">⬇ Download JSON</button>
+            <button class="btn btn-outline" id="importGuestbookBtn" type="button">⬆ Impor JSON</button>
+            <input type="file" id="importGuestbookFile" accept=".json,application/json" hidden />
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-panel-header admin-guestbook-toolbar">
+            <h2>Daftar Pesan Buku Tamu</h2>
+            <div class="admin-guestbook-filters">
+              <input type="search" id="guestbookSearch" class="form-control" placeholder="Cari nama, kontak, atau pesan..." aria-label="Cari pesan buku tamu" />
+              <select id="guestbookStatusFilter" class="form-control" aria-label="Filter status buku tamu">
+                <option value="all">Semua Status</option>
+                <option value="Baru">Baru</option>
+                <option value="Dibaca">Dibaca</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+              <button class="btn btn-outline btn-sm" id="clearGuestbookBtn" type="button">Hapus Semua</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Pengunjung</th>
+                  <th>Keperluan</th>
+                  <th>Pesan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="guestbookTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer admin-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>SMKN 1 PATROL</h4>
+            <p style="margin-bottom: 0.75rem;">
+              Sekolah Menengah Kejuruan Negeri di Kabupaten Indramayu yang berkomitmen mencetak lulusan terampil, disiplin, dan berdaya saing.
+            </p>
+            <p style="font-size: 0.84rem;">NPSN: 20271077 • Kode Pos: 45258</p>
+          </div>
+          <div>
+            <h4>NAVIGASI</h4>
+            <ul>
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="pages/profil.html">Profil Sekolah</a></li>
+              <li><a href="index.html#jurusan">Kompetensi Keahlian</a></li>
+              <li><a href="pages/spmb.html">Informasi PCMB</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>LAYANAN</h4>
+            <ul>
+              <li><a href="pages/profil.html#lsp">LSP-P1 SMKN 1 PATROL</a></li>
+              <li><a href="pages/profil.html#bkk">Bursa Kerja Khusus (BKK)</a></li>
+              <li><a href="pages/kontak.html">Buku Tamu &amp; Pengaduan</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>ALAMAT &amp; KONTAK</h4>
+            <p style="margin-bottom: 0.5rem;">
+              Jl. Raya Bugel Blok Badak RT.001/RW.001, Desa Bugel, Kec. Patrol, Kab. Indramayu, Jawa Barat 45258
+            </p>
+            <p>Email: <a href="mailto:smknsatupatrol10@yahoo.co.id" style="color: #e2e8f0;">smknsatupatrol10@yahoo.co.id</a></p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 SMKN 1 PATROL. Seluruh Hak Cipta Dilindungi.</span>
+          <span>Portal Informasi SMK • Wardi Nuryanto, S.Pd.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="modal-box admin-editor">
+      <div class="admin-panel-header">
+        <h2 id="editorTitle">Editor</h2>
+        <button class="icon-btn" id="closeEditorBtn" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <form id="editorForm"></form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="resetConfirmModal" role="dialog" aria-modal="true" aria-labelledby="resetConfirmTitle">
+    <div class="modal-box admin-reset-confirm">
+      <div class="admin-panel-header">
+        <h2 id="resetConfirmTitle">Kembalikan Data Awal?</h2>
+        <button class="icon-btn" id="closeResetConfirmBtn" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <p>Seluruh perubahan menu dan konten akan dikembalikan ke data awal. Masukkan password admin untuk melanjutkan.</p>
+      <form id="resetConfirmForm">
+        <div class="form-group">
+          <label for="resetPassword">Password Admin</label>
+          <input class="form-control" id="resetPassword" type="password" autocomplete="current-password" required />
+        </div>
+        <p class="admin-error" id="resetPasswordError" role="alert"></p>
+        <div class="admin-reset-confirm-actions">
+          <button class="btn" id="cancelResetBtn" type="button">Batal</button>
+          <button class="btn btn-primary" type="submit">Kembalikan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script src="data/school-data.js"></script>
+  <script src="assets/js/guestbook-db.js"></script>
+  <script src="assets/js/static-auth.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

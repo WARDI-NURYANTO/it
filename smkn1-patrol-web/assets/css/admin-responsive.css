@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Admin Dashboard Responsive Layout
+   ========================================================================== */
+.admin-dashboard,
+.admin-main,
+.admin-view,
+.admin-top-nav,
+.admin-panel,
+.admin-table-wrap {
+  min-width: 0;
+}
+
+.admin-dashboard {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.admin-header-content {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: clamp(0.5rem, 1vw, 0.85rem);
+  height: auto;
+  min-height: var(--nav-height);
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+.admin-navbar-brand {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.admin-top-nav {
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+}
+
+.admin-nav-menu {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  overflow-x: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-nav-menu .nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.admin-nav-menu .nav-link:hover,
+.admin-nav-menu .nav-link.active {
+  color: var(--primary);
+  background: var(--primary-light);
+  font-weight: 700;
+}
+
+.admin-nav-menu .nav-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.admin-nav-menu li {
+  flex: 0 0 auto;
+}
+
+.admin-theme-toggle-header {
+  grid-column: 3;
+}
+
+.admin-logout {
+  grid-column: 4;
+}
+
+.admin-editor {
+  width: min(680px, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+}
+
+@media (max-width: 900px) {
+  .admin-header-content {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: auto auto;
+  }
+
+  .admin-navbar-brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .admin-theme-toggle-header {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .admin-logout {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .admin-top-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border-top: 1px solid var(--border-color);
+    padding-top: 0.5rem;
+  }
+
+  .admin-nav-menu {
+    justify-content: flex-start;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .admin-header .admin-top-nav {
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-header .admin-nav-menu {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.35rem;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.35rem 0 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-header .admin-nav-menu li {
+    display: block;
+    flex: 0 0 auto;
+  }
+
+  .admin-header .admin-nav-menu .nav-link {
+    display: inline-flex;
+    width: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-main {
+    padding-top: 1.35rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .admin-dashboard-hero {
+    padding: 1.35rem;
+  }
+
+  .admin-panel {
+    padding: 1rem;
+  }
+
+  .admin-table {
+    min-width: 540px;
+  }
+
+  .admin-logout {
+    padding: 0.55rem 0.8rem;
+    font-size: 0.82rem;
+  }
+
+  .admin-nav-menu .nav-link {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .admin-navbar-brand .brand-text span {
+    display: none;
+  }
+
+  .admin-profile-card {
+    flex-direction: column;
+  }
+}

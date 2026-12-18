@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Login Admin - SMKN 1 Patrol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="admin-body">
+  <main class="admin-login">
+    <button class="admin-theme-toggle" data-theme-toggle type="button" aria-label="Ubah tema">🌙</button>
+    <form class="admin-login-card" id="loginForm">
+      <div class="admin-brand">
+        <div class="brand-logo-wrap">
+          <img src="assets/img/logo-smkn1patrol.svg" alt="Logo SMKN 1 Patrol" class="brand-logo" />
+        </div>
+        <div>
+          <strong>SMKN 1 PATROL - TERTIB</strong>
+          <span>DASHBOARD ADMIN SMK</span>
+        </div>
+      </div>
+      <div class="admin-login-heading">
+        <div class="admin-login-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </div>
+        <div>
+          <span class="admin-eyebrow">AKSES KHUSUS</span>
+          <h1>LOGIN ADMIN</h1>
+        </div>
+      </div>
+      <p class="admin-login-description">Masuk untuk mengelola berita dan program keahlian website sekolah.</p>
+      <div class="form-group">
+        <label for="username">USERNAME</label>
+        <input class="form-control" id="username" autocomplete="username" placeholder="Masukkan username" required />
+      </div>
+      <div class="form-group">
+        <label for="password">PASSWORD</label>
+        <input class="form-control" id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required />
+      </div>
+      <p class="admin-error" id="loginError" role="alert"></p>
+      <button class="btn btn-primary admin-full-btn" type="submit">Masuk ke Dashboard →</button>
+      <a class="admin-back-link" href="index.html">← Kembali ke website</a>
+    </form>
+  </main>
+  <script src="assets/js/static-auth.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>
